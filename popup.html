@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>整点提醒</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <img class="logo" src="icons/icon48.png" alt="" width="24" height="24" />
+        <div>
+          <h1>整点提醒</h1>
+          <p class="sub" id="nowClock">--:--</p>
+        </div>
+      </div>
+      <label class="switch" title="开启 / 暂停">
+        <input type="checkbox" id="enabled" />
+        <span class="track"><span class="knob"></span></span>
+      </label>
+    </header>
+
+    <section class="card hero">
+      <div class="hero-head">
+        <p class="label">每小时提醒的分钟</p>
+        <span class="count" id="minuteCount">--</span>
+      </div>
+      <div class="grid" id="grid" role="group" aria-label="选择每小时提醒的分钟"></div>
+      <p class="hint" id="ruleText">每小时 :30 提醒一次</p>
+    </section>
+
+    <section class="card next">
+      <div>
+        <p class="label">下次提醒</p>
+        <p class="next-clock" id="nextClock">--:--</p>
+      </div>
+      <div class="next-side">
+        <p class="countdown" id="nextCountdown">已暂停</p>
+        <p class="upcoming" id="upcoming"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="row">
+        <span>提示音</span>
+        <span class="switch sm">
+          <input type="checkbox" id="sound" />
+          <span class="track"><span class="knob"></span></span>
+        </span>
+      </label>
+      <div class="divider"></div>
+      <label class="row">
+        <span>免打扰时段</span>
+        <span class="switch sm">
+          <input type="checkbox" id="quietEnabled" />
+          <span class="track"><span class="knob"></span></span>
+        </span>
+      </label>
+      <div class="row quiet-range" id="quietRange">
+        <select id="quietFrom" aria-label="免打扰开始"></select>
+        <span class="muted">至</span>
+        <select id="quietTo" aria-label="免打扰结束"></select>
+        <span class="muted">点</span>
+      </div>
+      <div class="divider"></div>
+      <label class="field">
+        <span class="label">通知文案（可选）</span>
+        <input id="message" type="text" maxlength="120" placeholder="到点了，抬头看看远处，活动一下。" />
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="test" class="btn ghost" type="button">立即测试</button>
+      <button id="clear" class="btn ghost" type="button">清除通知</button>
+    </div>
+    <p class="foot"><span id="todayCount">今天还没有提醒</span><span class="dot">·</span>v1.0.0</p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
