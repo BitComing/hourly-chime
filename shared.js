@@ -5,6 +5,7 @@ export const DEFAULTS = {
   quietEnabled: false,
   quietFrom: 23,
   quietTo: 7,
+  skipWhenIdle: true,
   message: '',
   history: [],
 };
@@ -16,8 +17,12 @@ export const CONFIG_KEYS = [
   'quietEnabled',
   'quietFrom',
   'quietTo',
+  'skipWhenIdle',
   'message',
 ];
+
+/* 只有这些字段会改变下一次提醒时间；其余设置到触发时再读即可。 */
+export const SCHEDULE_KEYS = ['enabled', 'minutes', 'quietEnabled', 'quietFrom', 'quietTo'];
 
 export function pad2(value) {
   return String(value).padStart(2, '0');

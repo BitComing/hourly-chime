@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "整点提醒 · Hourly Chime",
-  "version": "1.0.0",
-  "description": "设定每小时的多个提醒时间点，到点弹出可叠加、不会自动消失的系统通知。",
+  "version": "1.4.0",
+  "description": "设定每小时的多个提醒时间点，到点弹出可叠加、不会自动消失的系统通知；锁屏或息屏时自动跳过。",
   "minimum_chrome_version": "110",
-  "permissions": ["alarms", "notifications", "storage"],
+  "permissions": ["alarms", "idle", "notifications", "storage"],
   "background": {
     "service_worker": "background.js",
     "type": "module"
